@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Рефлексия настроения — Стикеры</title>
+  <style>
+    :root{
+      --bg1:#0b1220;
+      --bg2:#080d18;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.04);
+      --line: rgba(255,255,255,.12);
+      --text:#eaf1ff;
+      --muted:#aab7d6;
+      --accent:#7c5cff;
+      --good:#2dd4bf;
+      --warn:#fbbf24;
+      --bad:#fb7185;
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(124,92,255,.26) 0%, transparent 60%),
+        radial-gradient(1100px 700px at 85% 20%, rgba(45,212,191,.18) 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+
+    .app{
+      width:min(1100px, 100%);
+      border:1px solid var(--line);
+      border-radius: calc(var(--radius) + 6px);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    header{
+      padding:18px 18px 14px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.16);
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    .headText{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width: 240px;
+    }
+    h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.35;
+    }
+
+    .headRight{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .pill{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.16);
+      white-space:nowrap;
+    }
+    .pill b{font-size:13px}
+    .pill span{color:var(--muted); font-size:12.5px}
+
+    .toggle{
+      display:flex; align-items:center; gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.16);
+      user-select:none;
+    }
+    .toggle label{color:var(--muted); font-size:12.5px}
+    .switch{
+      width:42px; height:24px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.10);
+      position:relative;
+      cursor:pointer;
+      flex:0 0 auto;
+    }
+    .knob{
+      position:absolute; top:2px; left:2px;
+      width:20px; height:20px; border-radius:50%;
+      background: rgba(255,255,255,.85);
+      transition: transform .18s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,.28);
+    }
+    .switch.on{
+      background: rgba(124,92,255,.35);
+      border-color: rgba(124,92,255,.55);
+    }
+    .switch.on .knob{ transform: translateX(18px); }
+
+    .gearWrap{ position:relative; }
+    .gearBtn{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.16);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:800;
+      user-select:none;
+      transition: transform .05s ease, background .15s ease;
+    }
+    .gearBtn:hover{ background: rgba(255,255,255,.08); }
+    .gearBtn:active{ transform: scale(.99); }
+
+    .menu{
+      position:absolute;
+      right:0;
+      top:44px;
+      width: min(280px, 80vw);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(18,26,45,.98), rgba(10,14,28,.98));
+      box-shadow: 0 18px 50px rgba(0,0,0,.45);
+      overflow:hidden;
+      display:none;
+      z-index:10;
+    }
+    .menu button{
+      width:100%;
+      border:0;
+      border-top:1px solid rgba(255,255,255,.10);
+      background: transparent;
+      color:var(--text);
+      padding:12px 12px;
+      text-align:left;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .menu button:first-child{ border-top:0; }
+    .menu button:hover{ background: rgba(255,255,255,.06); }
+    .menu small{ display:block; color:var(--muted); font-weight:600; margin-top:2px; }
+
+    main{ padding:16px 18px 18px; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      padding:12px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .08s ease, border-color .15s ease, box-shadow .15s ease, background .15s ease;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height: 150px;
+    }
+    .card:hover{
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+    }
+    .card:active{ transform: scale(.99); }
+
+    .card.selected{
+      border-color: rgba(124,92,255,.65);
+      box-shadow: 0 0 0 3px rgba(124,92,255,.18);
+    }
+
+    .stickerTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .stickerIcon{
+      width:56px; height:56px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.14);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:0 0 auto;
+      overflow:hidden;
+    }
+    .stickerIcon svg{ width:52px; height:52px; display:block; }
+
+    .stickerName{
+      font-weight:900;
+      font-size:14px;
+      line-height:1.15;
+    }
+    .stickerHint{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.2;
+      margin-top:2px;
+    }
+
+    .count{
+      margin-top:auto;
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:12px;
+      padding-top:10px;
+      border-top:1px solid rgba(255,255,255,.10);
+    }
+    .countNum{
+      font-size:28px;
+      font-weight:1000;
+      letter-spacing:.2px;
+      line-height:1;
+    }
+    .countLbl{
+      color:var(--muted);
+      font-size:12px;
+      font-weight:700;
+    }
+    .bump{
+      animation: bump .28s ease;
+    }
+    @keyframes bump{
+      0%{ transform: scale(1); }
+      35%{ transform: scale(1.18); }
+      100%{ transform: scale(1); }
+    }
+
+    .actions{
+      margin-top:14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      border-top:1px solid rgba(255,255,255,.10);
+      padding-top:14px;
+    }
+    .btnRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .btn{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.14);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      font-weight:800;
+      transition: transform .05s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:hover{ background: rgba(255,255,255,.08); }
+    .btn:active{ transform: scale(.99); }
+    .btn.primary{
+      background: rgba(124,92,255,.22);
+      border-color: rgba(124,92,255,.45);
+    }
+    .btn.primary:hover{ background: rgba(124,92,255,.30); }
+    .btn:disabled{
+      opacity:.5;
+      cursor:not-allowed;
+    }
+    .note{
+      color:var(--muted);
+      font-size:12.5px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px dashed rgba(255,255,255,.18);
+      background: rgba(0,0,0,.10);
+    }
+    .note b{ color: var(--text); }
+
+    /* Modal */
+    .overlay{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      z-index:50;
+    }
+    .modal{
+      width:min(760px, 100%);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(18,26,45,.98), rgba(10,14,28,.98));
+      box-shadow: 0 20px 70px rgba(0,0,0,.55);
+      overflow:hidden;
+    }
+    .modalHead{
+      padding:12px 14px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .modalHead b{ font-size:14px; }
+    .close{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.16);
+      color:var(--text);
+      padding:8px 10px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:900;
+    }
+    .close:hover{ background: rgba(255,255,255,.08); }
+
+    .modalBody{ padding:14px; }
+    .bars{ display:flex; flex-direction:column; gap:10px; }
+
+    .barRow{
+      display:grid;
+      grid-template-columns: 160px 1fr 60px;
+      gap:10px;
+      align-items:center;
+    }
+    @media (max-width: 520px){
+      .barRow{ grid-template-columns: 1fr; gap:6px; }
+    }
+    .barName{
+      font-weight:900;
+      font-size:13px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: rgba(124,92,255,.75);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .barTrack{
+      height:16px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      overflow:hidden;
+    }
+    .barFill{
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(124,92,255,.85), rgba(45,212,191,.75));
+      transition: width .35s ease;
+    }
+    .barVal{
+      text-align:right;
+      font-weight:1000;
+      color: var(--text);
+    }
+
+    /* Teacher code prompt */
+    .promptRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top:10px;
+      padding-top:10px;
+      border-top:1px solid rgba(255,255,255,.10);
+    }
+    .promptRow input{
+      flex:1 1 180px;
+      padding:10px 10px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline:none;
+      font-size:14px;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:16px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.72);
+      border:1px solid rgba(255,255,255,.16);
+      color: var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      display:none;
+      z-index:80;
+      max-width: min(760px, calc(100% - 26px));
+      font-size:13px;
+    }
+
+    .lockBadge{
+      display:none;
+      align-items:center;
+      gap:8px;
+      color: rgba(234,241,255,.92);
+      font-size:12.5px;
+      font-weight:800;
+    }
+    .lockBadge .miniDot{
+      width:10px;height:10px;border-radius:50%;
+      background: rgba(45,212,191,.75);
+      box-shadow: 0 0 0 3px rgba(45,212,191,.14);
+    }
+    .lockBadge.off .miniDot{ background: rgba(251,113,133,.75); box-shadow: 0 0 0 3px rgba(251,113,133,.14); }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header>
+      <div class="headText">
+        <h1>Рефлексия настроения</h1>
+        <p class="sub">Выберите стикер, который лучше всего отражает ваше состояние после урока</p>
+      </div>
+
+      <div class="headRight">
+        <div class="pill">
+          <b id="totalVotes">0</b>
+          <span>проголосовали</span>
+        </div>
+
+        <div class="toggle" title="Звук можно выключить">
+          <label>Звук</label>
+          <div class="switch on" id="soundSwitch" aria-label="Переключатель звука" role="switch" aria-checked="true">
+            <div class="knob"></div>
+          </div>
+        </div>
+
+        <div class="lockBadge" id="voteState">
+          <span class="miniDot"></span>
+          <span id="voteStateText">Можно голосовать</span>
+        </div>
+
+        <div class="gearWrap">
+          <button class="gearBtn" id="gearBtn" aria-label="Меню учителя" title="Меню учителя">⚙</button>
+          <div class="menu" id="menu">
+            <button id="teacherResetBtn">
+              Сбросить все голоса (учитель)
+              <small>Требуется код</small>
+            </button>
+            <button id="exportBtn">
+              Скопировать результаты (текст)
+              <small>Для отчёта/чата</small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="grid" id="grid"></div>
+
+      <div class="actions">
+        <div class="btnRow">
+          <button class="btn primary" id="doneBtn" disabled>Готово</button>
+          <button class="btn" id="resultsBtn">Показать результаты</button>
+          <button class="btn" id="clearBtn">Сбросить</button>
+        </div>
+
+        <div class="note" id="note">
+          <span>Статус:</span>
+          <b id="noteText">Выберите один стикер</b>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Results modal -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modalHead">
+        <b>Результаты (гистограмма)</b>
+        <button class="close" id="closeModal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modalBody">
+        <div class="bars" id="bars"></div>
+        <div class="promptRow">
+          <div style="color:var(--muted);font-size:12.5px;line-height:1.35;">
+            Подсказка: полосы строятся пропорционально максимальному числу голосов.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher code modal (simple prompt) -->
+  <div class="overlay" id="codeOverlay" role="dialog" aria-modal="true">
+    <div class="modal" style="width:min(520px, 100%);">
+      <div class="modalHead">
+        <b>Код учителя</b>
+        <button class="close" id="closeCode" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modalBody">
+        <div style="color:var(--muted);font-size:13px;line-height:1.35;">
+          Введите код, чтобы сбросить все голоса и разрешить голосование заново на этом устройстве.
+        </div>
+        <div class="promptRow">
+          <input id="codeInput" type="password" inputmode="numeric" autocomplete="one-time-code" placeholder="Код (например 1234)" />
+          <button class="btn primary" id="confirmReset">Подтвердить</button>
+        </div>
+        <div style="color:var(--muted);font-size:12px; margin-top:6px;">
+          Код по умолчанию: <b style="color:var(--text)">1234</b> (можно поменять в JS-константе TEACHER_CODE).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  /* ====== Storage keys ====== */
+  const STORAGE_KEY_VOTES = "mood_stickers_votes_v1";
+  const STORAGE_KEY_VOTED = "mood_stickers_voted_flag_v1";
+  const STORAGE_KEY_SOUND = "mood_stickers_sound_v1";
+
+  /* ====== Teacher code ====== */
+  const TEACHER_CODE = "1234";
+
+  /* ====== Stickers dataset (9) ====== */
+  const STICKERS = [
+    { id:"super",   name:"Супер!",      hint:"Очень понравилось", color:"#2dd4bf",  svg: faceSVG("super") },
+    { id:"ok",      name:"Норм",        hint:"В целом хорошо",    color:"#60a5fa",  svg: faceSVG("ok") },
+    { id:"hard",    name:"Сложно",      hint:"Нужно повторить",   color:"#fbbf24",  svg: faceSVG("hard") },
+    { id:"confuse", name:"Запутался",   hint:"Есть вопросы",      color:"#fb7185",  svg: faceSVG("confuse") },
+    { id:"tired",   name:"Устал",       hint:"Нужен отдых",       color:"#a78bfa",  svg: faceSVG("tired") },
+    { id:"help",    name:"Готов помочь",hint:"Могу объяснить",    color:"#34d399",  svg: faceSVG("help") },
+    { id:"wow",     name:"Вау!",        hint:"Было интересно",    color:"#f472b6",  svg: faceSVG("wow") },
+    { id:"calm",    name:"Спокойно",    hint:"Уверенно",          color:"#22c55e",  svg: faceSVG("calm") },
+    { id:"meh",     name:"Так себе",    hint:"Не зашло",          color:"#f97316",  svg: faceSVG("meh") },
+  ];
+
+  /* ====== DOM ====== */
+  const grid = document.getElementById("grid");
+  const doneBtn = document.getElementById("doneBtn");
+  const resultsBtn = document.getElementById("resultsBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const totalVotesEl = document.getElementById("totalVotes");
+  const noteText = document.getElementById("noteText");
+
+  const overlay = document.getElementById("overlay");
+  const bars = document.getElementById("bars");
+  const closeModal = document.getElementById("closeModal");
+
+  const gearBtn = document.getElementById("gearBtn");
+  const menu = document.getElementById("menu");
+  const teacherResetBtn = document.getElementById("teacherResetBtn");
+  const exportBtn = document.getElementById("exportBtn");
+
+  const codeOverlay = document.getElementById("codeOverlay");
+  const closeCode = document.getElementById("closeCode");
+  const confirmReset = document.getElementById("confirmReset");
+  const codeInput = document.getElementById("codeInput");
+
+  const toast = document.getElementById("toast");
+
+  const soundSwitch = document.getElementById("soundSwitch");
+  const voteState = document.getElementById("voteState");
+  const voteStateText = document.getElementById("voteStateText");
+
+  /* ====== State ====== */
+  let selectedId = null;
+  let votes = loadVotes();
+  let alreadyVoted = loadVotedFlag();
+  let soundOn = loadSoundSetting();
+
+  /* ====== Init ====== */
+  initUI();
+  renderGrid();
+  updateCountsUI();
+  updateVotingStateUI();
+
+  /* ====== UI setup ====== */
+  function initUI(){
+    // Sound switch init
+    setSoundUI(soundOn);
+    soundSwitch.addEventListener("click", () => {
+      soundOn = !soundOn;
+      localStorage.setItem(STORAGE_KEY_SOUND, soundOn ? "1" : "0");
+      setSoundUI(soundOn);
+      showToast(soundOn ? "Звук включён" : "Звук выключен");
+    });
+
+    // Menu
+    gearBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    });
+    document.addEventListener("click", () => { menu.style.display = "none"; });
+
+    // Buttons
+    doneBtn.addEventListener("click", onDone);
+    clearBtn.addEventListener("click", onClearSelection);
+    resultsBtn.addEventListener("click", openResults);
+
+    // Results modal
+    closeModal.addEventListener("click", closeResults);
+    overlay.addEventListener("click", (e) => { if(e.target === overlay) closeResults(); });
+
+    // Teacher reset
+    teacherResetBtn.addEventListener("click", () => {
+      menu.style.display = "none";
+      openCodePrompt();
+    });
+    exportBtn.addEventListener("click", () => {
+      menu.style.display = "none";
+      copyResultsText();
+    });
+
+    // Code modal
+    closeCode.addEventListener("click", closeCodePrompt);
+    codeOverlay.addEventListener("click", (e)=>{ if(e.target === codeOverlay) closeCodePrompt(); });
+    confirmReset.addEventListener("click", tryTeacherReset);
+    codeInput.addEventListener("keydown", (e)=>{ if(e.key==="Enter") tryTeacherReset(); });
+
+    // Helpful keyboard shortcuts (optional)
+    window.addEventListener("keydown", (e) => {
+      if(e.key === "Escape"){
+        closeResults();
+        closeCodePrompt();
+        menu.style.display = "none";
+      }
+    });
+  }
+
+  function setSoundUI(on){
+    soundSwitch.classList.toggle("on", !!on);
+    soundSwitch.setAttribute("aria-checked", on ? "true" : "false");
+  }
+
+  /* ====== Render ====== */
+  function renderGrid(){
+    grid.innerHTML = "";
+    for(const s of STICKERS){
+      const card = document.createElement("div");
+      card.className = "card";
+      card.dataset.id = s.id;
+
+      card.innerHTML = `
+        <div class="stickerTop">
+          <div class="stickerIcon" aria-hidden="true">
+            ${s.svg}
+          </div>
+          <div style="min-width:0; flex:1 1 auto;">
+            <div class="stickerName">${escapeHtml(s.name)}</div>
+            <div class="stickerHint">${escapeHtml(s.hint)}</div>
+          </div>
+        </div>
+        <div class="count">
+          <div>
+            <div class="countNum" id="count_${s.id}">${votes[s.id] || 0}</div>
+            <div class="countLbl">голосов</div>
+          </div>
+          <div class="dot" style="background:${s.color};"></div>
+        </div>
+      `;
+
+      card.addEventListener("click", () => onSelect(s.id));
+      grid.appendChild(card);
+    }
+    syncSelectedUI();
+  }
+
+  function syncSelectedUI(){
+    const cards = [...grid.querySelectorAll(".card")];
+    for(const c of cards){
+      c.classList.toggle("selected", c.dataset.id === selectedId);
+    }
+    doneBtn.disabled = (!selectedId || alreadyVoted);
+  }
+
+  /* ====== Handlers ====== */
+  function onSelect(id){
+    if(alreadyVoted){
+      showToast("Вы уже проголосовали на этом устройстве.");
+      return;
+    }
+    selectedId = id;
+    noteText.textContent = `Выбран стикер: ${STICKERS.find(x=>x.id===id).name}`;
+    syncSelectedUI();
+  }
+
+  function onClearSelection(){
+    selectedId = null;
+    noteText.textContent = alreadyVoted ? "Голос уже учтён. Спасибо!" : "Выберите один стикер";
+    syncSelectedUI();
+  }
+
+  function onDone(){
+    if(!selectedId) return;
+    if(alreadyVoted){
+      showToast("Повторное голосование запрещено на этом устройстве.");
+      return;
+    }
+
+    // Increment vote
+    votes[selectedId] = (votes[selectedId] || 0) + 1;
+    saveVotes(votes);
+
+    // Lock voting on this device
+    alreadyVoted = true;
+    localStorage.setItem(STORAGE_KEY_VOTED, "1");
+
+    // Animate counter bump
+    bumpCount(selectedId);
+
+    // Optional pop sound
+    if(soundOn) playPop();
+
+    // Update UI
+    updateCountsUI();
+    updateVotingStateUI();
+    doneBtn.disabled = true;
+    noteText.textContent = "Голос учтён. Спасибо!";
+    showToast("Готово! Голос засчитан.");
+  }
+
+  /* ====== Results ====== */
+  function openResults(){
+    renderBars();
+    overlay.style.display = "flex";
+  }
+  function closeResults(){
+    overlay.style.display = "none";
+  }
+
+  function renderBars(){
+    bars.innerHTML = "";
+
+    const entries = STICKERS.map(s => ({...s, v: votes[s.id] || 0}));
+    const maxV = Math.max(1, ...entries.map(x => x.v)); // avoid div by 0
+
+    // Sort by votes desc (stable enough)
+    entries.sort((a,b) => b.v - a.v);
+
+    for(const e of entries){
+      const row = document.createElement("div");
+      row.className = "barRow";
+      row.innerHTML = `
+        <div class="barName"><span class="dot" style="background:${e.color}"></span>${escapeHtml(e.name)}</div>
+        <div class="barTrack"><div class="barFill" style="width:0%"></div></div>
+        <div class="barVal">${e.v}</div>
+      `;
+      bars.appendChild(row);
+
+      // animate width
+      const fill = row.querySelector(".barFill");
+      const pct = Math.round((e.v / maxV) * 100);
+      requestAnimationFrame(() => { fill.style.width = pct + "%"; });
+    }
+  }
+
+  /* ====== Teacher reset ====== */
+  function openCodePrompt(){
+    codeInput.value = "";
+    codeOverlay.style.display = "flex";
+    setTimeout(() => codeInput.focus(), 60);
+  }
+  function closeCodePrompt(){
+    codeOverlay.style.display = "none";
+  }
+
+  function tryTeacherReset(){
+    const code = String(codeInput.value || "").trim();
+    if(code !== TEACHER_CODE){
+      showToast("Неверный код.");
+      codeInput.focus();
+      codeInput.select();
+      return;
+    }
+    // Clear votes + voting flag
+    votes = initVotes();
+    saveVotes(votes);
+    alreadyVoted = false;
+    localStorage.removeItem(STORAGE_KEY_VOTED);
+
+    // Reset UI
+    selectedId = null;
+    renderGrid();
+    updateCountsUI();
+    updateVotingStateUI();
+    noteText.textContent = "Выберите один стикер";
+    closeCodePrompt();
+    showToast("Все голоса сброшены.");
+  }
+
+  /* ====== Export ====== */
+  function copyResultsText(){
+    const lines = [];
+    lines.push("Рефлексия настроения — результаты:");
+    for(const s of STICKERS){
+      lines.push(`${s.name}: ${votes[s.id] || 0}`);
+    }
+    lines.push(`Итого проголосовали: ${getTotalVotes(votes)}`);
+    const text = lines.join("\n");
+
+    // Clipboard fallback without libs
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(() => showToast("Результаты скопированы."))
+        .catch(() => fallbackCopy(text));
+    }else{
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text){
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try{
+      document.execCommand("copy");
+      showToast("Результаты скопированы.");
+    }catch(e){
+      showToast("Не удалось скопировать автоматически.");
+    }finally{
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ====== Helpers ====== */
+  function initVotes(){
+    const obj = {};
+    for(const s of STICKERS) obj[s.id] = 0;
+    return obj;
+  }
+
+  function loadVotes(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY_VOTES);
+      if(!raw) return initVotes();
+      const parsed = JSON.parse(raw);
+      const base = initVotes();
+      for(const s of STICKERS){
+        const v = parsed?.[s.id];
+        base[s.id] = Number.isFinite(v) ? v : (parseInt(v,10) || 0);
+      }
+      return base;
+    }catch(e){
+      return initVotes();
+    }
+  }
+
+  function saveVotes(v){
+    try{ localStorage.setItem(STORAGE_KEY_VOTES, JSON.stringify(v)); }catch(e){}
+  }
+
+  function loadVotedFlag(){
+    try{ return localStorage.getItem(STORAGE_KEY_VOTED) === "1"; }
+    catch(e){ return false; }
+  }
+
+  function loadSoundSetting(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY_SOUND);
+      if(raw === null) return true; // default ON
+      return raw === "1";
+    }catch(e){
+      return true;
+    }
+  }
+
+  function updateCountsUI(){
+    for(const s of STICKERS){
+      const el = document.getElementById("count_" + s.id);
+      if(el) el.textContent = String(votes[s.id] || 0);
+    }
+    totalVotesEl.textContent = String(getTotalVotes(votes));
+  }
+
+  function getTotalVotes(v){
+    let sum = 0;
+    for(const s of STICKERS) sum += (v[s.id] || 0);
+    return sum;
+  }
+
+  function bumpCount(id){
+    const el = document.getElementById("count_" + id);
+    if(!el) return;
+    el.classList.remove("bump");
+    void el.offsetWidth; // reflow to restart animation
+    el.classList.add("bump");
+  }
+
+  function updateVotingStateUI(){
+    voteState.style.display = "flex";
+    if(alreadyVoted){
+      voteState.classList.add("off");
+      voteStateText.textContent = "Вы уже проголосовали";
+      doneBtn.disabled = true;
+      noteText.textContent = "Голос уже учтён. Спасибо!";
+    }else{
+      voteState.classList.remove("off");
+      voteStateText.textContent = "Можно голосовать";
+      noteText.textContent = selectedId ? `Выбран стикер: ${STICKERS.find(x=>x.id===selectedId).name}` : "Выберите один стикер";
+      doneBtn.disabled = !selectedId;
+    }
+  }
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.style.display = "block";
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toast.style.display = "none", 1700);
+  }
+
+  // Tiny "pop" sound via WebAudio (offline, no files)
+  function playPop(){
+    try{
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if(!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+
+      o.type = "sine";
+      o.frequency.setValueAtTime(520, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(240, ctx.currentTime + 0.08);
+
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.10);
+
+      o.connect(g);
+      g.connect(ctx.destination);
+
+      o.start();
+      o.stop(ctx.currentTime + 0.11);
+
+      // Close context shortly after
+      setTimeout(() => ctx.close?.(), 160);
+    }catch(e){}
+  }
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, (m) => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"
+    }[m]));
+  }
+
+  /* ====== Inline SVG sticker faces ====== */
+  function faceSVG(type){
+    // Simple sticker-like SVG with different expressions (no external assets)
+    const base = (faceFill, stroke, mouthPath, eyes, extra="") => `
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <filter id="s" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="rgba(0,0,0,.35)"/>
+          </filter>
+        </defs>
+        <g filter="url(#s)">
+          <path d="M18 6h28c6.6 0 12 5.4 12 12v26c0 7.7-6.3 14-14 14H20C12.3 58 6 51.7 6 44V18C6 11.4 11.4 6 18 6Z"
+                fill="${faceFill}" stroke="${stroke}" stroke-width="2.5" />
+          ${extra}
+          ${eyes}
+          <path d="${mouthPath}" fill="none" stroke="${stroke}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    `;
+
+    const eyeHappy = `<path d="M22 28c2 2 4 2 6 0" stroke="rgba(0,0,0,.65)" stroke-width="3" stroke-linecap="round"/>
+                      <path d="M36 28c2 2 4 2 6 0" stroke="rgba(0,0,0,.65)" stroke-width="3" stroke-linecap="round"/>`;
+
+    const eyeNormal = `<circle cx="25" cy="28" r="2.5" fill="rgba(0,0,0,.65)"/>
+                       <circle cx="41" cy="28" r="2.5" fill="rgba(0,0,0,.65)"/>`;
+
+    const eyeTired = `<path d="M21 28h8" stroke="rgba(0,0,0,.6)" stroke-width="3" stroke-linecap="round"/>
+                      <path d="M35 28h8" stroke="rgba(0,0,0,.6)" stroke-width="3" stroke-linecap="round"/>`;
+
+    const eyeWow = `<circle cx="25" cy="28" r="3.2" fill="rgba(0,0,0,.65)"/>
+                    <circle cx="41" cy="28" r="3.2" fill="rgba(0,0,0,.65)"/>`;
+
+    switch(type){
+      case "super":
+        return base("#bff7ec","rgba(0,0,0,.55)","M22 41c4 5 16 5 20 0", eyeHappy,
+          `<path d="M14 18c5-6 12-10 18-10s13 4 18 10" fill="rgba(255,255,255,.35)" />`);
+      case "ok":
+        return base("#cfe7ff","rgba(0,0,0,.55)","M24 42h16", eyeNormal);
+      case "hard":
+        return base("#fff2c2","rgba(0,0,0,.55)","M24 44c5-4 11-4 16 0", eyeNormal,
+          `<path d="M14 20l8-6M50 20l-8-6" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/>`);
+      case "confuse":
+        return base("#ffd1dc","rgba(0,0,0,.55)","M24 43c4 4 12 4 16 0", eyeNormal,
+          `<path d="M20 20c4-4 8-4 12 0" stroke="rgba(0,0,0,.35)" stroke-width="3" fill="none" stroke-linecap="round"/>
+           <path d="M32 20c4-4 8-4 12 0" stroke="rgba(0,0,0,.35)" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+      case "tired":
+        return base("#e9ddff","rgba(0,0,0,.55)","M24 44c4-2 12-2 16 0", eyeTired,
+          `<path d="M20 33c2 2 5 2 7 0" stroke="rgba(0,0,0,.25)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+           <path d="M37 33c2 2 5 2 7 0" stroke="rgba(0,0,0,.25)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
+      case "help":
+        return base("#c7ffe0","rgba(0,0,0,.55)","M22 41c4 6 16 6 20 0", eyeHappy,
+          `<path d="M12 48l8-8 5 5 13-13 6 6" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`);
+      case "wow":
+        return base("#ffd1f0","rgba(0,0,0,.55)","M30 40c0 6 4 6 4 0", eyeWow,
+          `<path d="M32 16l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="rgba(255,255,255,.45)"/>`);
+      case "calm":
+        return base("#d9ffd6","rgba(0,0,0,.55)","M24 43c6 2 10 2 16 0", eyeNormal,
+          `<path d="M18 18c4-2 8-2 12 0M34 18c4-2 8-2 12 0" stroke="rgba(0,0,0,.22)" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+      case "meh":
+      default:
+        return base("#ffe0c7","rgba(0,0,0,.55)","M24 43h16", eyeTired,
+          `<path d="M18 20c3 2 7 2 10 0M36 20c3 2 7 2 10 0" stroke="rgba(0,0,0,.22)" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+    }
+  }
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
